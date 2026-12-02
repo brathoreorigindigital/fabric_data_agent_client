@@ -7,6 +7,10 @@ A standalone Python client for calling Microsoft Fabric Data Agents from outside
 >
 > The instructions and examples below are retained for historical reference only. Don't use this client for new integrations.
 
+The legacy `FabricDataAgentClient` remains unchanged. This project also includes a
+separate MCP client and a test runner for the two configured agents; use that
+workflow rather than the legacy Assistants API examples.
+
 ## Overview
 
 This client enables you to interact with your Microsoft Fabric Data Agents from external applications, scripts, or environments. It handles Azure authentication, token management, and provides a simple interface for asking questions to your data agents. Feel free to inspect the example usage for sample client code.
@@ -41,6 +45,8 @@ cd fabric_data_agent_client
 ```bash
 pip install -r requirements.txt
 ```
+
+The MCP test runner requires Python 3.10 or later.
 
 ## Configuration
 
@@ -235,6 +241,23 @@ python fabric_data_agent_client.py
 # Run the simple usage example
 python example_usage.py
 ```
+
+### Testing the configured Fabric Data Agents
+
+The MCP test runner reads `TENANT_ID`, `PROGRAM_DATA_AGENT_URL`, and
+`FUNDING_ORDER_AGENT_URL` from `.env`. It prompts for device-code sign-in;
+complete the code flow with an account that can access the published agents
+and their underlying data. Run it from this directory:
+
+```powershell
+python .\test_data_agents.py
+```
+
+It asks the two questions for the program data agent and the three questions
+for the funding order agent shown in the validation screenshots. Each answer
+is printed alongside its expected numeric value; `PASS` means that value was
+found in the response, while `CHECK` requires manual review. A failed request
+or check makes the script exit with a nonzero status.
 
 ## API Reference
 
